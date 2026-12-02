@@ -42,4 +42,13 @@ FOUNDATION_EXPORT const unsigned char SignalR_ObjCVersionString[];
 #import "SRWebSocketConnectionInfo.h"
 #import "SRHubs.h"
 #import "SignalRSecurityPolicy.h"
+#import "SRChunkBuffer.h"
+#import "SRConnectionExtensions.h"
+#import "SREventSourceRequestSerializer.h"
+#import "SREventSourceResponseSerializer.h"
+#import "SREventSourceStreamReader.h"
+#import "SRHeartbeatMonitor.h"
+#import "SRKeepAliveData.h"
+#import "SRNegotiationResponse.h"
+#import "SRServerSentEvent.h"
 
