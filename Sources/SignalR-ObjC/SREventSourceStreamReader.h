@@ -24,31 +24,35 @@
 
 @class SRServerSentEvent;
 
-typedef void (^SREventSourceStreamReaderStreamOpenedBlock)();
-typedef void (^SREventSourceStreamReaderStreamClosedBlock)(NSError * error);
-typedef void (^SREventSourceStreamReaderStreamMessageBlock)(SRServerSentEvent * event);
+NS_ASSUME_NONNULL_BEGIN
+
+typedef void (^SREventSourceStreamReaderStreamOpenedBlock)(void);
+typedef void (^SREventSourceStreamReaderStreamClosedBlock)(NSError * _Nullable error);
+typedef void (^SREventSourceStreamReaderStreamMessageBlock)(SRServerSentEvent * _Nonnull event);
 
 @interface SREventSourceStreamReader : NSObject <NSStreamDelegate>
 
 /*
  * Invoked when the connection is open.
  */
-@property (copy) SREventSourceStreamReaderStreamOpenedBlock opened;
+@property (copy, nullable) SREventSourceStreamReaderStreamOpenedBlock opened;
 
 /*
  * Invoked when the reader is closed while in the Processing state.
  */
-@property (copy) SREventSourceStreamReaderStreamClosedBlock closed;
+@property (copy, nullable) SREventSourceStreamReaderStreamClosedBlock closed;
 
 /*
  * Invoked when there's a message if received in the stream.
  */
-@property (copy) SREventSourceStreamReaderStreamMessageBlock message;
+@property (copy, nullable) SREventSourceStreamReaderStreamMessageBlock message;
 
-- (id)initWithStream:(NSOutputStream *)steam;
+- (instancetype)initWithStream:(NSOutputStream *)stream;
 
 - (void)start;
 - (void)close;
-- (void)close:(NSError*) error;
+- (void)close:(NSError * _Nullable)error;
 
 @end
+
+NS_ASSUME_NONNULL_END
