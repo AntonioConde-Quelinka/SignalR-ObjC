@@ -72,7 +72,7 @@ typedef void (^SRWebSocketStartBlock)(id response, NSError *error);
 
 - (void)send:(id<SRConnectionInterface>)connection data:(NSString *)data connectionData:(NSString *)connectionData completionHandler:(void (^)(id response, NSError *error))block {
     SRLogWSDebug(@"will send data on websocket %@", data);
-    [_webSocket send:data];
+    [_webSocket sendString:data error:nil];
     
     if(block) {
         block(nil,nil);

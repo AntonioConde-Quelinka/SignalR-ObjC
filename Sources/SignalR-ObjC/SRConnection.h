@@ -30,8 +30,10 @@
 
 @class SRConnection;
 
+NS_ASSUME_NONNULL_BEGIN
+
 typedef void (^SRConnectionStartedBlock)(void);
-typedef void (^SRConnectionReceivedBlock)(id);
+typedef void (^SRConnectionReceivedBlock)(id _Nullable);
 typedef void (^SRConnectionErrorBlock)(NSError *);
 typedef void (^SRConnectionClosedBlock)(void);
 typedef void (^SRConnectionReconnectingBlock)(void);
@@ -45,14 +47,14 @@ typedef void (^SRConnectionConnectionSlowBlock)(void);
 /// @name Properties
 ///-------------------------------
 
-@property (copy) SRConnectionStartedBlock started;
-@property (copy) SRConnectionReceivedBlock received;
-@property (copy) SRConnectionErrorBlock error;
-@property (copy) SRConnectionClosedBlock closed;
-@property (copy) SRConnectionReconnectingBlock reconnecting;
-@property (copy) SRConnectionReconnectedBlock reconnected;
-@property (copy) SRConnectionStateChangedBlock stateChanged;
-@property (copy) SRConnectionConnectionSlowBlock connectionSlow;
+@property (copy) SRConnectionStartedBlock _Nullable started;
+@property (copy) SRConnectionReceivedBlock _Nullable received;
+@property (copy) SRConnectionErrorBlock _Nullable error;
+@property (copy) SRConnectionClosedBlock _Nullable closed;
+@property (copy) SRConnectionReconnectingBlock _Nullable reconnecting;
+@property (copy) SRConnectionReconnectedBlock _Nullable reconnected;
+@property (copy) SRConnectionStateChangedBlock _Nullable stateChanged;
+@property (copy) SRConnectionConnectionSlowBlock _Nullable connectionSlow;
 
 @property (nonatomic, weak) id<SRConnectionDelegate> delegate;
 
@@ -61,9 +63,9 @@ typedef void (^SRConnectionConnectionSlowBlock)(void);
 ///-------------------------------
 
 + (instancetype)connectionWithURLString:(NSString *)URL;
-+ (instancetype)connectionWithURLString:(NSString *)url queryString:(NSDictionary *)queryString;
++ (instancetype)connectionWithURLString:(NSString *)url queryString:(NSDictionary * _Nullable)queryString;
 - (instancetype)initWithURLString:(NSString *)url;
-- (instancetype)initWithURLString:(NSString *)url queryString:(NSDictionary *)queryString;
+- (instancetype)initWithURLString:(NSString *)url queryString:(NSDictionary * _Nullable)queryString;
 
 ///-------------------------------
 /// @name Connection Management
@@ -93,3 +95,5 @@ typedef void (^SRConnectionConnectionSlowBlock)(void);
 - (void)addValue:(NSString *)value forHTTPHeaderField:(NSString *)field;
 
 @end
+
+NS_ASSUME_NONNULL_END
