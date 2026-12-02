@@ -78,7 +78,7 @@ typedef void (^SRConnectionConnectionSlowBlock)(void);
 /// @name Sending Data
 ///-------------------------------
 
-- (NSString *)onSending;
+- (NSString * _Nullable)onSending;
 
 ///-------------------------------
 /// @name Preparing Requests

@@ -29,33 +29,35 @@
 
 typedef id _Nonnull (^SRChallengeHandlerBlock) (NSURLSession * _Nullable session, NSURLSessionTask * _Nullable task, NSURLAuthenticationChallenge * _Nullable challenge, void (^ _Nullable completionHandler)(NSURLSessionAuthChallengeDisposition , NSURLCredential * _Nullable));
 
+NS_ASSUME_NONNULL_BEGIN
+
 @protocol SRConnectionInterface <NSObject>
 
 ///-------------------------------
 /// @name Properties
 ///-------------------------------
 
-@property (strong, nonatomic, readwrite) SRVersion *protocol;
-@property (strong, nonatomic, readwrite) NSNumber *transportConnectTimeout;
-@property (strong, nonatomic, readwrite) SRKeepAliveData *keepAliveData;
-@property (strong, nonatomic, readwrite) NSString *messageId;
-@property (strong, nonatomic, readwrite) NSString *groupsToken;
-@property (strong, nonatomic, readonly) NSMutableDictionary *items;
-@property (strong, nonatomic, readwrite) NSString *connectionId;
-@property (strong, nonatomic, readwrite) NSString *connectionToken;
-@property (strong, nonatomic, readonly) NSString *url;
-@property (strong, nonatomic, readonly) NSDictionary *queryString;
+@property (strong, nonatomic, readwrite) SRVersion * _Nullable protocol;
+@property (strong, nonatomic, readwrite) NSNumber * transportConnectTimeout;
+@property (strong, nonatomic, readwrite) SRKeepAliveData * _Nullable keepAliveData;
+@property (strong, nonatomic, readwrite) NSString * _Nullable messageId;
+@property (strong, nonatomic, readwrite) NSString * _Nullable groupsToken;
+@property (strong, nonatomic, readonly) NSMutableDictionary * items;
+@property (strong, nonatomic, readwrite) NSString * _Nullable connectionId;
+@property (strong, nonatomic, readwrite) NSString * _Nullable connectionToken;
+@property (strong, nonatomic, readonly) NSString * url;
+@property (strong, nonatomic, readonly) NSDictionary * _Nullable queryString;
 @property (assign, nonatomic, readonly) connectionState state;
-@property (strong, nonatomic, readonly) id<SRClientTransportInterface> transport;
-@property (strong, nonatomic, readwrite) NSURLCredential *credentials;
-@property (strong, nonatomic, readwrite) NSMutableDictionary *headers;
+@property (strong, nonatomic, readonly) id<SRClientTransportInterface> _Nullable transport;
+@property (strong, nonatomic, readwrite) NSURLCredential * _Nullable credentials;
+@property (strong, nonatomic, readwrite) NSMutableDictionary * headers;
 @property (strong, nonatomic, readwrite) SRChallengeHandlerBlock _Nullable challengeHandler;
 
 ///-------------------------------
 /// @name Internal state
 ///-------------------------------
 
-- (NSString *)onSending;//TODO: this just encapsulates connectionData. can we pull this into a getUrl like js client does?
+- (NSString * _Nullable)onSending;//TODO: this just encapsulates connectionData. can we pull this into a getUrl like js client does?
 
 ///-------------------------------
 /// @name Connection Management
@@ -69,13 +71,13 @@ typedef id _Nonnull (^SRChallengeHandlerBlock) (NSURLSession * _Nullable session
 /// @name Sending Data
 ///-------------------------------
 
-- (void)send:(id)object completionHandler:(void (^)(id response, NSError *error))block;
+- (void)send:(id)object completionHandler:(void (^ _Nullable)(id _Nullable response, NSError * _Nullable error))block;
 
 ///-------------------------------
 /// @name Receiving Data
 ///-------------------------------
 
-- (void)didReceiveData:(id)data;
+- (void)didReceiveData:(id _Nullable)data;
 - (void)didReceiveError:(NSError *)error;
 - (void)willReconnect;
 - (void)didReconnect;
@@ -89,3 +91,5 @@ typedef id _Nonnull (^SRChallengeHandlerBlock) (NSURLSession * _Nullable session
 - (void)prepareRequest:(NSMutableURLRequest *)request;
 
 @end
+
+NS_ASSUME_NONNULL_END

@@ -28,6 +28,18 @@ let package = Package(
                 "SocketRocket"
             ],
             //path: "SignalR.Client",
+            exclude: [
+                // Headers internos de implementación — no expuestos al consumidor
+                "SRChunkBuffer.h",
+                "SRConnectionExtensions.h",
+                "SREventSourceRequestSerializer.h",
+                "SREventSourceResponseSerializer.h",
+                "SREventSourceStreamReader.h",
+                "SRHeartbeatMonitor.h",
+                "SRKeepAliveData.h",
+                "SRNegotiationResponse.h",
+                "SRServerSentEvent.h"
+            ],
             publicHeadersPath: ".",
             cSettings: [
                 .headerSearchPath(".")

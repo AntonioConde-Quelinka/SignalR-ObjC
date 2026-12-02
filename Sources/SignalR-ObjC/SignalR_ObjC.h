@@ -35,6 +35,7 @@ FOUNDATION_EXPORT const unsigned char SignalR_ObjCVersionString[];
 #import "SRLog.h"
 
 // Otros headers públicos necesarios...
+#import "NSObject+SRJSON.h"
 #import "SRSerializable.h"
 #import "SRDeserializable.h"
 #import "SRExceptionHelper.h"
